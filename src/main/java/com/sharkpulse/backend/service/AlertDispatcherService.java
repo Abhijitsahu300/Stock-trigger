@@ -78,7 +78,11 @@ public class AlertDispatcherService {
     }
 
     private void sendTelegramAlert(PriceTrigger trigger, BigDecimal livePrice) {
-        if (telegramBotToken.isBlank() || telegramChatId.isBlank()) {
+        String targetChatId = (trigger.getTelegramChatId() != null && !trigger.getTelegramChatId().isBlank())
+                ? trigger.getTelegramChatId()
+                : telegramChatId;
+
+        if (telegramBotToken.isBlank() || targetChatId.isBlank()) {
             log.warn("Telegram credentials not configured; skipping Telegram alert for trigger {}", trigger.getId());
             return;
         }
@@ -96,7 +100,7 @@ public class AlertDispatcherService {
                     .uri("https://api.telegram.org/bot{token}/sendMessage", telegramBotToken)
                     .contentType(MediaType.APPLICATION_JSON)
                     .body(Map.of(
-                            "chat_id", telegramChatId,
+                            "chat_id", targetChatId,
                             "text", text
                     ))
                     .retrieve()

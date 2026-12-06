@@ -47,7 +47,7 @@ public class TelegramBotCommandService {
 
     @Scheduled(fixedDelay = 1500)
     public void pollCommands() {
-        if (botToken.isBlank() || allowedChatId.isBlank()) {
+        if (botToken.isBlank()) {
             return;
         }
 
@@ -80,8 +80,7 @@ public class TelegramBotCommandService {
                 }
 
                 String chatId = message.path("chat").path("id").asText("");
-                if (!allowedChatId.equals(chatId)) {
-                    log.warn("Ignored Telegram command from unauthorized chatId: {}", chatId);
+                if (chatId.isBlank()) {
                     continue;
                 }
 
@@ -141,6 +140,7 @@ public class TelegramBotCommandService {
                     .bufferPercent(bufferPercent)
                     .phoneNumber(defaultPhone)
                     .channels(channels)
+                    .telegramChatId(chatId)
                     .status(TriggerStatus.ACTIVE)
                     .build();
 
@@ -161,7 +161,7 @@ public class TelegramBotCommandService {
     }
 
     private void handleList(String chatId) {
-        List<PriceTrigger> active = triggerRepository.findByStatus(TriggerStatus.ACTIVE);
+        List<PriceTrigger> active = triggerRepository.findByStatusAndTelegramChatId(TriggerStatus.ACTIVE, chatId);
         if (active.isEmpty()) {
             sendReply(chatId, "No active triggers right now.");
             return;
@@ -185,7 +185,7 @@ public class TelegramBotCommandService {
         }
 
         String prefix = parts[1].trim().toLowerCase();
-        Optional<PriceTrigger> match = triggerRepository.findAllByOrderByCreatedAtDesc().stream()
+        Optional<PriceTrigger> match = triggerRepository.findByTelegramChatIdOrderByCreatedAtDesc(chatId).stream()
                 .filter(t -> t.getId().toString().toLowerCase().startsWith(prefix))
                 .findFirst();
 

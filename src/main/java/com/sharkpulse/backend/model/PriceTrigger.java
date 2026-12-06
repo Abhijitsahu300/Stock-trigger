@@ -39,6 +39,9 @@ public class PriceTrigger {
     @Column(nullable = false, length = 50)
     private String channels; // e.g., "CALL,TELEGRAM"
 
+    @Column(length = 50)
+    private String telegramChatId; // Per-user Telegram chat ID (falls back to default if null)
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     @Builder.Default

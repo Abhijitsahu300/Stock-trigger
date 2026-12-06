@@ -11,4 +11,6 @@ import com.sharkpulse.backend.model.PriceTrigger.TriggerStatus;
 public interface PriceTriggerRepository extends JpaRepository<PriceTrigger, UUID> {
     List<PriceTrigger> findByStatus(TriggerStatus status);
     List<PriceTrigger> findAllByOrderByCreatedAtDesc();
+    List<PriceTrigger> findByStatusAndTelegramChatId(TriggerStatus status, String telegramChatId);
+    List<PriceTrigger> findByTelegramChatIdOrderByCreatedAtDesc(String telegramChatId);
 }
