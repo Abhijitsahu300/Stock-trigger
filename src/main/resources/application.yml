@@ -1,0 +1,28 @@
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: jdbc:postgresql://localhost:5432/sharkpulse
+    username: root
+    password: root
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+shark:
+  rest-url: https://api.sharkexchange.in
+  ws-url: wss://fawss.sharkexchange.in/
+  api-key: ${SHARK_API_KEY:}
+  api-secret: ${SHARK_API_SECRET:}
+
+alerts:
+  telegram:
+    bot-token: ${TELEGRAM_BOT_TOKEN:}
+    chat-id: ${TELEGRAM_CHAT_ID:}
+  twilio:
+    account-sid: ${TWILIO_ACCOUNT_SID:}
+    auth-token: ${TWILIO_AUTH_TOKEN:}
+    from-number: ${TWILIO_FROM_NUMBER:}
+  callmebot:
+    username: ${CALLMEBOT_TELEGRAM_USER:}
