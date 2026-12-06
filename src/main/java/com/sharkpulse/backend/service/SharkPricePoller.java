@@ -38,7 +38,7 @@ public class SharkPricePoller {
 
                 BigDecimal livePrice = extractLastPrice(response);
                 if (livePrice != null) {
-                    log.info("Live Price -> {} : {}", pair, livePrice);
+                    log.debug("Live Price -> {} : {}", pair, livePrice);
                     evaluationService.evaluateTick(pair, livePrice);
                 } else {
                     log.info("Raw Ticker Response for {}: {}", pair, response);
